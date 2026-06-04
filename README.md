@@ -51,7 +51,7 @@ A clean, no‑nonsense guide for getting the **Guition JC2432W328C** ESP32 HMI b
 - **Arduino IDE:** 1.8.19  
 - **ESP32 Core:** 2.0.17  
 - **TFT_eSPI Library:** 2.4.61  
-- **CST820 Driver:** included in this repo (inside the `libraries/` folder)
+- **CST820 Driver:** included in this repo
 
 Do **not** install any CST820 library from Library Manager.  
 Use the vendor‑supplied files included in this repository.
@@ -62,8 +62,7 @@ Use the vendor‑supplied files included in this repository.
 
 This repository includes the **entire vendor‑supplied `libraries/` folder**, exactly as it exists on my working development system.  
 It contains:
-
-- CST820 touch driver  
+ 
 - TFT initialization files  
 - Vendor configuration headers  
 - All required subfolders and assets  
@@ -75,7 +74,7 @@ It contains:
 2. Copy the entire `libraries/` folder into your Arduino project directory:
 
 ```
-Documents\Arduino\libraries
+Documents/Arduino/Projects/libraries
 ```
 
 3. Restart the Arduino IDE
@@ -86,15 +85,17 @@ This ensures you have the **exact same library versions and structure** used to 
 
 ## 4. Project Folder Structure
 
+You will need to manually copy `CST820.h` and `CST820.cpp` into /Arduino/Projects/Your_Project_Name folder.
+
 Your Arduino sketch folder should look like this:
 
 ```
 Documents/Arduino/Projects/Your_Project_Name/
     Your_Project_Name.ino
+    CST820.h
+    CST820.cpp 
     (any additional .h/.cpp files you create)
 ```
-
-You also need to manually copy `CST820.h` and `CST820.cpp` into /Arduino/Projects/Your_Project_Name folder.
 
 ---
 
@@ -103,7 +104,7 @@ You also need to manually copy `CST820.h` and `CST820.cpp` into /Arduino/Project
 Edit:
 
 ```
-Documents/Arduino/libraries/TFT_eSPI/User_Setup.h
+Documents/Arduino/Projects/libraries/TFT_eSPI/User_Setup.h
 ```
 
 Set these pins:
@@ -122,11 +123,8 @@ Set these pins:
 
 ## 6. CST820 Touch Driver (Installed via Included Libraries Folder)
 
-The correct CST820 driver is included in:
+The correct CST820 driver is included in this repo.
 
-```
-Documents/Arduino/libraries/CST820/
-```
 Copy CST820.h and CST820.cpp into /Arduino/Projects/Your_Project_Name
 
 ### Usage Example
@@ -186,7 +184,7 @@ These settings are required for reliable flashing and stable operation.
 1. Install **Arduino IDE 1.8.19**  
 2. Install **ESP32 core 2.0.17**  
 3. Install **TFT_eSPI 2.4.61**  
-4. Copy the included `libraries/` folder into your Arduino libraries directory  
+4. Copy the included `libraries/` folder into your Arduino/Projects directory  
 5. Edit `User_Setup.h` with the correct pins  
 6. Set all Tools menu options exactly as listed  
 7. Open the `.ino` file  
